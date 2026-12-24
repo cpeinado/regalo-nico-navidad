@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a25">
+  <title>Un mensaje desde el Polo Norte</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #071a25;
+      --deep: #0c2731;
+      --paper: #fff8e9;
+      --ink: #203239;
+      --gold: #f5ca72;
+      --red: #d84445;
+      --green: #2a8966;
+      --muted: #bad0cf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #f9f4e8;
+      font-family: ui-rounded, "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(ellipse at 50% 12%, #194451 0, var(--deep) 34%, var(--night) 76%);
+      overflow-x: hidden;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; inset: -12vh 0 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(2px 2px at 8% 18%, #fff 45%, transparent 55%), radial-gradient(2px 2px at 24% 76%, #d7efff 45%, transparent 55%), radial-gradient(1.5px 1.5px at 43% 35%, #fff 45%, transparent 55%), radial-gradient(2px 2px at 69% 63%, #e8f7ff 45%, transparent 55%), radial-gradient(1.5px 1.5px at 88% 21%, #fff 45%, transparent 55%), radial-gradient(2px 2px at 94% 85%, #d7efff 45%, transparent 55%);
+      background-size: 290px 240px; opacity: .7; animation: drift 24s linear infinite;
+    }
+    body::after { opacity: .35; transform: scale(1.5); animation-duration: 39s; animation-direction: reverse; }
+    @keyframes drift { to { background-position: 0 240px; } }
+    .page { position: relative; z-index: 1; width: min(100% - 32px, 720px); margin: 0 auto; padding: 34px 0 42px; }
+    header { text-align: center; margin-bottom: 24px; }
+    .north-star { color: var(--gold); font-size: 28px; line-height: 1; }
+    .eyebrow { margin: 9px 0 0; color: var(--muted); font-size: .73rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 7px 0 0; font-family: Georgia, serif; font-weight: 500; font-size: clamp(1.7rem, 5vw, 2.45rem); letter-spacing: -.025em; }
+    .mail { overflow: hidden; color: var(--ink); background: var(--paper); border: 1px solid #e8d9b8; border-radius: 20px; box-shadow: 0 24px 70px #0005, 0 2px 8px #0002; }
+    .mail-top { min-height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 17px; color: #65777a; border-bottom: 1px solid #e7dfd0; background: #fffdf6; font-size: .8rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #da796b; box-shadow: 14px 0 #e7bf66, 28px 0 #8dbb8b; margin-right: 28px; }
+    .mail-body { padding: clamp(22px, 6vw, 42px); }
+    .from { color: #788487; font-size: .85rem; margin-bottom: 20px; }
+    .from strong { color: #263d42; }
+    .stage { display: none; animation: arrive .65s cubic-bezier(.2,.8,.2,1) both; }
+    .stage.active { display: block; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+    .letter-title { margin: 0 0 14px; color: #28494d; font: 500 clamp(1.55rem, 4vw, 2rem) Georgia, serif; }
+    p { line-height: 1.65; }
+    .intro { color: #415458; font-size: 1.04rem; }
+    .personalize { margin: 20px 0 24px; }
+    label { display: block; margin-bottom: 7px; color: #647274; font-size: .8rem; font-weight: 700; }
+    input { width: 100%; max-width: 330px; min-height: 44px; padding: 10px 13px; border: 1px solid #d5c9b4; border-radius: 10px; outline: none; color: #243a3e; background: white; font: inherit; }
+    input:focus-visible { outline: 3px solid #d3a941; outline-offset: 2px; }
+    .actions { margin-top: 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    button { border: 0; border-radius: 999px; padding: 13px 20px; color: #17352f; background: var(--gold); font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #bf9341; transition: transform .16s, filter .16s; }
+    button:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    button:active { transform: translateY(1px); box-shadow: 0 2px 0 #bf9341; }
+    button:focus-visible { outline: 3px solid #1c6a59; outline-offset: 3px; }
+    .small-note { color: #718084; font-size: .78rem; }
+    .gift-scene { min-height: 255px; display: grid; place-items: center; position: relative; margin: 4px 0 10px; }
+    .gift { width: 156px; height: 126px; position: relative; margin-top: 42px; filter: drop-shadow(0 15px 15px #172e3330); }
+    .gift-base { position: absolute; bottom: 0; left: 4px; width: 148px; height: 96px; border-radius: 6px 6px 12px 12px; background: linear-gradient(90deg, #ba3338, #e25150 48%, #c93c42); }
+    .gift-base::before { content: ""; position: absolute; inset: 0 61px; background: linear-gradient(90deg, #efcf78, #ffe6a0 50%, #e9c46b); }
+    .gift-lid { position: absolute; z-index: 2; top: 17px; left: -3px; width: 162px; height: 34px; border-radius: 7px; background: linear-gradient(#ee5a57, #d44046); transform-origin: 12% 90%; transition: transform .9s cubic-bezier(.2,.7,.25,1); }
+    .gift-lid::after { content: ""; position: absolute; left: 67px; top: 0; width: 28px; height: 34px; background: #f6d67e; }
+    .bow { position: absolute; z-index: 3; left: 55px; top: -17px; width: 46px; height: 31px; }
+    .bow::before, .bow::after { content: ""; position: absolute; width: 24px; height: 19px; border: 7px solid #f3d37d; border-radius: 50% 50% 15% 50%; }
+    .bow::before { left: 0; transform: rotate(25deg); } .bow::after { right: 0; transform: scaleX(-1) rotate(25deg); }
+    .gift.opening .gift-lid { transform: translate(-22px, -67px) rotate(-27deg); }
+    .gift.opening { animation: bounce .7s ease-out; }
+    @keyframes bounce { 30% { transform: translateY(-15px) rotate(-3deg); } 65% { transform: translateY(4px) rotate(2deg); } }
+    .spark { position: absolute; color: var(--gold); opacity: 0; font-size: 22px; }
+    .opening .spark { animation: sparkle 1.25s ease-out forwards; }
+    .spark.s1 { left: 22%; top: 26%; } .spark.s2 { right: 20%; top: 19%; animation-delay: .12s; } .spark.s3 { right: 25%; bottom: 18%; animation-delay: .25s; }
+    @keyframes sparkle { 20% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: translateY(-27px) scale(.5); } }
+    .special { color: #415458; font-size: 1.08rem; text-align: center; }
+    .brand { margin: 22px auto 18px; width: min(100%, 370px); padding: 19px 24px 20px; color: #14242a; background: #f7f5ee; border-radius: 14px; text-align: center; box-shadow: 0 7px 25px #0002; transform: rotate(-1deg); }
+    .brand-top { display: block; font-size: .78rem; font-weight: 900; letter-spacing: .26em; }
+    .brand-main { display: block; margin-top: 2px; font-size: clamp(2.4rem, 10vw, 4rem); line-height: 1; font-weight: 1000; font-style: italic; letter-spacing: -.09em; }
+    .brand-main span { color: #df383e; }
+    .voucher-image { margin: 20px 0 9px; }
+    .voucher-image img { display: block; width: 100%; height: auto; border-radius: 13px; box-shadow: 0 12px 30px #0003; }
+    .closing { margin-top: 20px; color: #44585b; }
+    .signature { margin-top: 21px; color: #31514c; font: italic 1.25rem Georgia, serif; }
+    footer { margin-top: 19px; color: #abc2c4; text-align: center; font-size: .72rem; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="north-star" aria-hidden="true">✦</div>
+      <p class="eyebrow">Mensaje entrante · Polo Norte</p>
+      <h1>Una sorpresa de Navidad</h1>
+    </header>
+
+    <article class="mail" aria-live="polite">
+      <div class="mail-top"><span class="dot" aria-hidden="true"></span><span>Correo especial · entrega urgente</span></div>
+      <div class="mail-body">
+        <div class="from">De: <strong>Papá Noel</strong> &lt;papa.noel@polonorte.navidad&gt;<br>Asunto: Una sorpresa para ti 🎄</div>
+
+        <section class="stage active" id="stage-1" aria-labelledby="title-1">
+          <h2 class="letter-title" id="title-1">Ho, ho, ho… ¡Hola, Nico!</h2>
+          <p class="intro">He recibido tu petición y mis ayudantes han preparado algo muy especial. Antes de abrirlo, dime cómo te llamas para escribir tu nombre en la carta:</p>
+          <div class="personalize">
+            <label for="recipient">Nombre del destinatario</label>
+            <input id="recipient" maxlength="32" autocomplete="off" value="Nico" placeholder="Escribe tu nombre">
+          </div>
+          <p class="intro">La nieve ya cubre el Polo Norte y el trineo está listo. ¿Preparado para descubrir tu regalo?</p>
+          <div class="actions"><button type="button" data-next="2">Leer la carta <span aria-hidden="true">→</span></button><span class="small-note">Un mensaje secreto de Papá Noel</span></div>
+        </section>
+
+        <section class="stage" id="stage-2" aria-labelledby="title-2" aria-hidden="true">
+          <h2 class="letter-title" id="title-2">Para <span class="name">Nico</span>, con mucho cariño</h2>
+          <p class="intro">Querido <span class="name">Nico</span>:</p>
+          <p class="intro">Este año he visto cuánto te has esforzado y lo bien que te has portado. Por eso he dejado un paquete muy especial con tu nombre. ¡Vamos a abrirlo!</p>
+          <div class="gift-scene" aria-label="Un regalo navideño envuelto en papel rojo">
+            <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span><span class="spark s3" aria-hidden="true">✦</span>
+            <div class="gift" id="gift" aria-hidden="true"><div class="gift-base"></div><div class="gift-lid"></div><div class="bow"></div></div>
+          </div>
+          <div class="actions"><button type="button" id="open-gift">Abrir regalo 🎁</button></div>
+        </section>
+
+        <section class="stage" id="stage-3" aria-labelledby="title-3" aria-hidden="true">
+          <h2 class="letter-title" id="title-3">¡Sorpresa, <span class="name">Nico</span>!</h2>
+          <p class="special">Este año he tenido que enviarte tu regalo por vía digital…<br>¡pero viene directo desde el taller del Polo Norte!</p>
+          <div class="actions"><button type="button" data-next="4">Descubrir la sorpresa <span aria-hidden="true">→</span></button></div>
+        </section>
+
+        <section class="stage" id="stage-4" aria-labelledby="title-4" aria-hidden="true">
+          <h2 class="letter-title" id="title-4" style="text-align:center">Tu regalo de Navidad</h2>
+          <div class="brand" role="img" aria-label="EA SPORTS FC 27">
+            <span class="brand-top">EA SPORTS</span>
+            <span class="brand-main">FC <span>27</span></span>
+          </div>
+          <p class="special">¡Prepárate para saltar al campo y disfrutar de un montón de partidos!</p>
+          <div class="actions" style="justify-content:center"><button type="button" data-next="5">Ver el envío del Polo Norte <span aria-hidden="true">→</span></button></div>
+        </section>
+
+        <section class="stage" id="stage-5" aria-labelledby="title-5" aria-hidden="true">
+          <h2 class="letter-title" id="title-5" style="text-align:center">Un envío especial para <span class="name">Nico</span></h2>
+          <p class="special">Paquete digital preparado y sellado por los elfos:</p>
+          <figure class="voucher-image">
+            <img src="gift-card.svg" alt="Tarjeta de descarga digital para Xbox Series X|S y EA SPORTS FC 27. Código inventado: N1C0X-M4G1A-FC27G-1FT0S-SANTA. Código ficticio, no canjeable.">
+          </figure>
+          <p class="closing">Que disfrutes muchísimo de tu regalo y que tengas una Navidad llena de goles, risas y momentos felices.</p>
+          <p class="signature">Con cariño y un gran «¡Ho, ho, ho!»<br>Papá Noel <span aria-hidden="true">🎅</span></p>
+          <div class="actions"><button type="button" id="restart">Volver a abrir la carta ↺</button></div>
+        </section>
+      </div>
+    </article>
+    <footer>Hecho con un poquito de magia navideña · El código mostrado es solo de ejemplo</footer>
+  </main>
+  <script>
+    const stages = [...document.querySelectorAll('.stage')];
+    const recipient = document.querySelector('#recipient');
+    const gift = document.querySelector('#gift');
+    let revealTimer;
+
+    function setName() {
+      const safeName = recipient.value.trim().slice(0, 32) || 'Nico';
+      document.querySelectorAll('.name').forEach(el => { el.textContent = safeName; });
+    }
+    function showStage(number) {
+      stages.forEach((stage, index) => {
+        const active = index === number - 1;
+        stage.classList.toggle('active', active);
+        stage.setAttribute('aria-hidden', String(!active));
+      });
+      const focusTarget = stages[number - 1].querySelector('button, input');
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+    }
+    recipient.addEventListener('input', setName);
+    document.querySelector('[data-next="2"]').addEventListener('click', () => { setName(); showStage(2); });
+    document.querySelectorAll('[data-next="4"], [data-next="5"]').forEach(button => {
+      button.addEventListener('click', () => showStage(Number(button.dataset.next)));
+    });
+    document.querySelector('#open-gift').addEventListener('click', event => {
+      event.currentTarget.disabled = true;
+      gift.classList.add('opening');
+      revealTimer = setTimeout(() => showStage(3), 1150);
+    });
+    document.querySelector('#restart').addEventListener('click', () => {
+      clearTimeout(revealTimer);
+      gift.classList.remove('opening');
+      document.querySelector('#open-gift').disabled = false;
+      showStage(1);
+    });
+  </script>
+</body>
+</html>
