@@ -50,10 +50,6 @@
     .letter-title { margin: 0 0 14px; color: #28494d; font: 500 clamp(1.55rem, 4vw, 2rem) Georgia, serif; }
     p { line-height: 1.65; }
     .intro { color: #415458; font-size: 1.04rem; }
-    .personalize { margin: 20px 0 24px; }
-    label { display: block; margin-bottom: 7px; color: #647274; font-size: .8rem; font-weight: 700; }
-    input { width: 100%; max-width: 330px; min-height: 44px; padding: 10px 13px; border: 1px solid #d5c9b4; border-radius: 10px; outline: none; color: #243a3e; background: white; font: inherit; }
-    input:focus-visible { outline: 3px solid #d3a941; outline-offset: 2px; }
     .actions { margin-top: 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     button { border: 0; border-radius: 999px; padding: 13px 20px; color: #17352f; background: var(--gold); font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #bf9341; transition: transform .16s, filter .16s; }
     button:hover { transform: translateY(-2px); filter: brightness(1.07); }
@@ -82,7 +78,7 @@
     .brand-main { display: block; margin-top: 2px; font-size: clamp(2.4rem, 10vw, 4rem); line-height: 1; font-weight: 1000; font-style: italic; letter-spacing: -.09em; }
     .brand-main span { color: #df383e; }
     .voucher-image { margin: 20px 0 9px; }
-    .voucher-image img { display: block; width: 100%; height: auto; border-radius: 13px; box-shadow: 0 12px 30px #0003; }
+    .voucher-image img { display: block; width: 100%; height: auto; box-shadow: 0 12px 30px #0003; }
     .closing { margin-top: 20px; color: #44585b; }
     .signature { margin-top: 21px; color: #31514c; font: italic 1.25rem Georgia, serif; }
     footer { margin-top: 19px; color: #abc2c4; text-align: center; font-size: .72rem; }
@@ -104,12 +100,8 @@
 
         <section class="stage active" id="stage-1" aria-labelledby="title-1">
           <h2 class="letter-title" id="title-1">Ho, ho, ho… ¡Hola, Nico!</h2>
-          <p class="intro">He recibido tu petición y mis ayudantes han preparado algo muy especial. Antes de abrirlo, dime cómo te llamas para escribir tu nombre en la carta:</p>
-          <div class="personalize">
-            <label for="recipient">Nombre del destinatario</label>
-            <input id="recipient" maxlength="32" autocomplete="off" value="Nico" placeholder="Escribe tu nombre">
-          </div>
-          <p class="intro">La nieve ya cubre el Polo Norte y el trineo está listo. ¿Preparado para descubrir tu regalo?</p>
+          <p class="intro">He recibido tu petición, Nico, y mis ayudantes han preparado un regalo muy especial para ti.</p>
+          <p class="intro">La nieve ya cubre el Polo Norte y el trineo está listo. ¿Preparado para descubrirlo?</p>
           <div class="actions"><button type="button" data-next="2">Leer la carta <span aria-hidden="true">→</span></button><span class="small-note">Un mensaje secreto de Papá Noel</span></div>
         </section>
 
@@ -144,7 +136,7 @@
           <h2 class="letter-title" id="title-5" style="text-align:center">Un envío especial para <span class="name">Nico</span></h2>
           <p class="special">Paquete digital preparado y sellado por los elfos:</p>
           <figure class="voucher-image">
-            <img src="gift-card.svg" alt="Tarjeta de descarga digital para Xbox Series X|S y EA SPORTS FC 27. Código inventado: N1C0X-M4G1A-FC27G-1FT0S-SANTA. Código ficticio, no canjeable.">
+            <img src="xbox-fc27-card-original.png" alt="Tarjeta original de descarga para Xbox Series X|S y EA SPORTS FC 27, con Kylian Mbappé y el código de demostración X8F7K-4M2RD-9QY3V-G7T9P-WZ6HJ.">
           </figure>
           <p class="closing">Que disfrutes muchísimo de tu regalo y que tengas una Navidad llena de goles, risas y momentos felices.</p>
           <p class="signature">Con cariño y un gran «¡Ho, ho, ho!»<br>Papá Noel <span aria-hidden="true">🎅</span></p>
@@ -156,25 +148,19 @@
   </main>
   <script>
     const stages = [...document.querySelectorAll('.stage')];
-    const recipient = document.querySelector('#recipient');
     const gift = document.querySelector('#gift');
     let revealTimer;
 
-    function setName() {
-      const safeName = recipient.value.trim().slice(0, 32) || 'Nico';
-      document.querySelectorAll('.name').forEach(el => { el.textContent = safeName; });
-    }
     function showStage(number) {
       stages.forEach((stage, index) => {
         const active = index === number - 1;
         stage.classList.toggle('active', active);
         stage.setAttribute('aria-hidden', String(!active));
       });
-      const focusTarget = stages[number - 1].querySelector('button, input');
+      const focusTarget = stages[number - 1].querySelector('button');
       if (focusTarget) focusTarget.focus({ preventScroll: true });
     }
-    recipient.addEventListener('input', setName);
-    document.querySelector('[data-next="2"]').addEventListener('click', () => { setName(); showStage(2); });
+    document.querySelector('[data-next="2"]').addEventListener('click', () => showStage(2));
     document.querySelectorAll('[data-next="4"], [data-next="5"]').forEach(button => {
       button.addEventListener('click', () => showStage(Number(button.dataset.next)));
     });
